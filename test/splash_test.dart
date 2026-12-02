@@ -2,33 +2,39 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:zankoswap/features/splash/emblem_splash_screen.dart';
-
-Future<Duration> _timeUntilFinished(WidgetTester tester) async {
-  var finished = false;
-  await tester.pumpWidget(
-    MaterialApp(home: ZankoEmblemSplash(onFinished: () => finished = true)),
-  );
-  var elapsed = Duration.zero;
-  const step = Duration(milliseconds: 100);
-  while (!finished && elapsed < const Duration(seconds: 10)) {
-    await tester.pump(step);
-    elapsed += step;
-  }
-  await tester.pumpWidget(const SizedBox());
-  return elapsed;
-}
+import 'package:zankoswap/features/splash/video_splash_screen.dart';
 
 void main() {
-  testWidgets('first launch plays the full splash, later launches are short', (
-    tester,
-  ) async {
+  test('first launch plays the whole video, later launches only the end', () {
+    expect(VideoSplash.startFor(seenBefore: false), Duration.zero);
+    expect(VideoSplash.startFor(seenBefore: true), VideoSplash.shortStart);
+  });
+
+  testWidgets('opens the app even when the video cannot play', (tester) async {
     SharedPreferences.setMockInitialValues({});
+    var finished = false;
+    await tester.pumpWidget(
+      MaterialApp(home: VideoSplash(onFinished: () => finished = true)),
+    );
+    // There is no video player in widget tests, so the splash gives up.
+    for (var i = 0; i < 90 && !finished; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(finished, isTrue);
+    await tester.pumpWidget(const SizedBox());
+  });
 
-    final first = await _timeUntilFinished(tester);
-    expect(first.inMilliseconds, closeTo(6500, 200));
-
-    final second = await _timeUntilFinished(tester);
-    expect(second.inMilliseconds, closeTo(3500, 200));
+  testWidgets('a tap skips the splash', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    var finished = 0;
+    await tester.pumpWidget(
+      MaterialApp(home: VideoSplash(onFinished: () => finished++)),
+    );
+    await tester.tap(find.byType(VideoSplash));
+    expect(finished, 1);
+    // Finishing again (e.g. the safety timer) must not open the app twice.
+    await tester.pump(const Duration(seconds: 9));
+    expect(finished, 1);
+    await tester.pumpWidget(const SizedBox());
   });
 }

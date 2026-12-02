@@ -33,6 +33,7 @@ dependencies:
   latlong2: ^0.10.1
   geolocator: ^14.0.1
   share_plus: ^13.3.1
+  video_player: ^2.14.1
 
 dev_dependencies:
   flutter_test:
@@ -52,9 +53,9 @@ flutter_launcher_icons:
   adaptive_icon_foreground: "assets/images/app_icon.png"
 
 flutter_native_splash:
-  color: "#FBF8F0"
+  color: "#071D16"
   android_12:
-    color: "#FBF8F0"
+    color: "#071D16"
 
 flutter:
   uses-material-design: true
@@ -63,6 +64,7 @@ flutter:
     - assets/images/
     - assets/fastpay_qr.jpg
     - assets/fib_qr.jpg
+    - assets/splash/
 
   # Bundled for the website: without them the browser first shows boxes
   # instead of Kurdish/Arabic letters while it downloads a font.

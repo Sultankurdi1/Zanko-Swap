@@ -25,3 +25,6 @@ __pycache__/
 *.ipa
 debug.log
 Microsoft/
+
+# Raw video/design files (the app uses assets/splash/)
+memores/

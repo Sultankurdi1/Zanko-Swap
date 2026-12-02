@@ -26,7 +26,7 @@ import '../features/research/presentation/research_list_screen.dart';
 import '../features/saved/presentation/saved_screen.dart';
 import '../features/services_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
-import '../features/splash/emblem_splash_screen.dart';
+import '../features/splash/video_splash_screen.dart';
 
 class ZankoSwapApp extends StatefulWidget {
   const ZankoSwapApp({super.key});
@@ -117,7 +117,7 @@ class _ZankoSwapAppState extends State<ZankoSwapApp> {
           child: KeyedSubtree(
             key: ValueKey(_showSplash),
             child: _showSplash
-                ? ZankoEmblemSplash(
+                ? VideoSplash(
                     onFinished: () {
                       if (mounted) {
                         setState(() => _showSplash = false);
